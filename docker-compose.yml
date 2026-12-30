@@ -1,0 +1,38 @@
+name: shop-support-agent
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shopdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+      POSTGRES_DB: shopdesk
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopdesk"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://shopdesk:${POSTGRES_PASSWORD}@postgres:5432/shopdesk
+      STAFF_KEY: ${STAFF_KEY:?set STAFF_KEY in .env}
+      # Empty LLM_BASE_URL: scripted demo answers, no model
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    ports:
+      - "127.0.0.1:8100:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # lets the app reach a model on your computer
+
+volumes:
+  pg_data:

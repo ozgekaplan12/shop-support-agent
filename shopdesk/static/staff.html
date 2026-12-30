@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff desk</title><link rel="stylesheet" href="/style.css"></head>
+<body><form id="login" class="login"><h1>Staff desk</h1><label>Your name<input id="by" maxlength="60" required></label><label>Staff key<input id="key" type="password" required autocomplete="off"></label>
+<button>Open</button><p id="wrong" class="stop" role="alert"></p></form>
+<main id="desk" class="desk" hidden><header><h1>Staff desk</h1><p class="soft">Refunds and difficult chats are decided here, by a person.</p></header><p id="error" class="stop" role="alert"></p>
+<div class="cols"><div><section class="panel"><h2>Returns</h2><div id="returns"></div></section><section class="panel"><h2>Chats for a person</h2><div id="handoffs"></div></section>
+<section class="panel"><h2>Latest chats</h2><div id="chats"></div></section></div>
+<section class="panel view" id="view"><p class="soft">Open a chat to see the messages and every step the agent took.</p></section></div></main>
+<script src="/staff.js"></script></body></html>
